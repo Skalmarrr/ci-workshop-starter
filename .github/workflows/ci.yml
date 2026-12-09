@@ -24,8 +24,7 @@ jobs:
         run: pytest
 
 
-jobs:
-  backend:
+  frontend:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -37,7 +36,7 @@ jobs:
           node-version: "24"
       - name: Run npm ci
         run: npm ci
-      - name: Run test typecheck
+      - name: Run typecheck
         run: npm run typecheck
       - name: Run tests
         run: npm test
