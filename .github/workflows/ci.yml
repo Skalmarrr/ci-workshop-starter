@@ -23,6 +23,27 @@ jobs:
       - name: Run tests
         run: pytest
 
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Run npm ci
+        run: npm ci
+      - name: Run test typecheck
+        run: npm run typecheck
+      - name: Run tests
+        run: npm test
+
+  
+
   # ZADANIE 1: dopisz tutaj job "frontend", wzorując się na jobie "backend".
   # Job ma:
   #   - działać na ubuntu-latest, z katalogiem roboczym "frontend",
